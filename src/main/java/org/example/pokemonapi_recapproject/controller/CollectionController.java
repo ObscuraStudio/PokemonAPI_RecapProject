@@ -44,4 +44,9 @@ public class CollectionController {
     public void deleteFavorite(@PathVariable String id) {
         pokeService.deleteFavoriteById(id);
     }
+
+    @GetMapping("/search")
+    public List<Favorite> search(@RequestParam String name) {
+        return pokeService.searchFavorites(name);
+    }
 }

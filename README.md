@@ -50,9 +50,10 @@ Two distinct DTO families keep external and internal concerns apart:
 
 ### Pokémon lookup
 
-| Method | Path                  | Description                                  |
-|--------|-----------------------|----------------------------------------------|
-| `GET`  | `/api/pokemon/{name}` | Fetch simplified Pokémon data from the PokéAPI |
+| Method | Path                    | Description                                    |
+|--------|-------------------------|------------------------------------------------|
+| `GET`  | `/api/pokemon/{name}`   | Fetch simplified Pokémon data from the PokéAPI |
+| `GET`  | `/api/pokemon/random`   | Fetch a random Pokémon (id 1–1350)             |
 
 **Example** — `GET /api/pokemon/pikachu`
 
@@ -67,15 +68,18 @@ Two distinct DTO families keep external and internal concerns apart:
 }
 ```
 
+**Random** — `GET /api/pokemon/random` picks a random id between 1 and 1350 and returns the same shape as above. Because `/random` is a literal path it always takes priority over `/{name}`, so it is never mistaken for a Pokémon called "random".
+
 ### Favorites collection
 
-| Method   | Path                    | Description                          |
-|----------|-------------------------|--------------------------------------|
-| `POST`   | `/api/collection`       | Add a Pokémon to favorites           |
-| `GET`    | `/api/collection`       | List all favorites                   |
-| `GET`    | `/api/collection/{id}`  | Get a single favorite by id          |
-| `PUT`    | `/api/collection/{id}`  | Update a favorite's nickname         |
-| `DELETE` | `/api/collection/{id}`  | Remove a favorite                    |
+| Method   | Path                              | Description                                 |
+|----------|-----------------------------------|---------------------------------------------|
+| `POST`   | `/api/collection`                 | Add a Pokémon to favorites                  |
+| `GET`    | `/api/collection`                 | List all favorites                          |
+| `GET`    | `/api/collection/{id}`            | Get a single favorite by id                 |
+| `GET`    | `/api/collection/search?name=...` | Search favorites by Pokémon name or nickname |
+| `PUT`    | `/api/collection/{id}`            | Update a favorite's nickname                |
+| `DELETE` | `/api/collection/{id}`            | Remove a favorite                           |
 
 **Create** — `POST /api/collection`
 
@@ -106,6 +110,27 @@ The service verifies the Pokémon exists via the PokéAPI, copies the relevant f
 ```json
 { "nickname": "Arena Champion" }
 ```
+
+**Search** — `GET /api/collection/search?name=pika`
+
+Matches the term against both `pokemonName` and `nickname`, case-insensitive and as a substring (so `pika` finds `pikachu`). Returns a list; an empty array if nothing matches.
+
+```json
+[
+  {
+    "id": "4b903fd9-93df-4fd9-a4fc-1b89b7d1b0f5",
+    "pokemonId": "25",
+    "nickname": "My Starter",
+    "pokemonName": "pikachu",
+    "pictureUrl": "https://raw.githubusercontent.com/...",
+    "height": 4,
+    "weight": 60,
+    "types": ["electric"]
+  }
+]
+```
+
+Implemented with a Spring Data derived query (`findByPokemonNameContainingIgnoreCaseOrNicknameContainingIgnoreCase`) — the method name itself defines the query, so no manual MongoDB code is needed.
 
 ## Error Handling
 

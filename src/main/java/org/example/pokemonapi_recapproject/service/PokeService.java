@@ -14,6 +14,7 @@ import org.springframework.web.client.RestClient;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 public class PokeService {
@@ -96,5 +97,15 @@ public class PokeService {
             throw new CollectionEntryNotFoundException(id);
         }
         favoriteRepository.deleteById(id);
+    }
+
+    public PokemonResponse getRandomPokemon() {
+        int randomId = ThreadLocalRandom.current().nextInt(1, 152);
+        return getPokemon(String.valueOf(randomId));
+    }
+
+    public List<Favorite> searchFavorites(String name) {
+        return favoriteRepository
+                .findByPokemonNameContainingIgnoreCaseOrNicknameContainingIgnoreCase(name, name);
     }
 }

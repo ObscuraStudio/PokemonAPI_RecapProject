@@ -29,4 +29,10 @@ public class PokeController {
 
     }
 
+    @GetMapping("/random")
+    public PokemonResponse getRandomPokemon() {
+        return pokeService.getRandomPokemon();
+    }
+
+
 }
