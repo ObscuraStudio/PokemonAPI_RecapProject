@@ -2,6 +2,7 @@ package org.example.pokemonapi_recapproject.controller;
 
 import jakarta.validation.Valid;
 import org.example.pokemonapi_recapproject.dto.FavoriteRequest;
+import org.example.pokemonapi_recapproject.dto.NicknameUpdateRequest;
 import org.example.pokemonapi_recapproject.model.Favorite;
 import org.example.pokemonapi_recapproject.service.PokeService;
 import org.springframework.web.bind.annotation.*;
@@ -31,6 +32,12 @@ public class CollectionController {
     @GetMapping("/{id}")
     public Favorite getFavorite(@PathVariable String id) {
         return pokeService.getFavoriteById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Favorite updateFavorite(@PathVariable String id,
+                                   @RequestBody @Valid NicknameUpdateRequest request) {
+        return pokeService.updateNickname(id, request);
     }
 
     @DeleteMapping("/{id}")

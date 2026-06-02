@@ -2,6 +2,7 @@ package org.example.pokemonapi_recapproject.service;
 
 import org.example.pokemonapi_recapproject.dto.ExternalPokemonDto;
 import org.example.pokemonapi_recapproject.dto.FavoriteRequest;
+import org.example.pokemonapi_recapproject.dto.NicknameUpdateRequest;
 import org.example.pokemonapi_recapproject.dto.PokemonResponse;
 import org.example.pokemonapi_recapproject.exception.CollectionEntryNotFoundException;
 import org.example.pokemonapi_recapproject.exception.PokemonNotFoundException;
@@ -70,6 +71,14 @@ public class PokeService {
                 raw.types().stream().map(t -> t.type().name()).toList()
         );
 
+        return favoriteRepository.save(favorite);
+    }
+
+    public Favorite updateNickname(String id, NicknameUpdateRequest request) {
+        Favorite favorite = favoriteRepository.findById(id)
+                .orElseThrow(() -> new CollectionEntryNotFoundException(id));
+
+        favorite.setNickname(request.nickname());   // only touch the nickname
         return favoriteRepository.save(favorite);
     }
 
