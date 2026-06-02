@@ -34,7 +34,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 
 /**
  * Unit tests for PokeService.
- *
+ * <p>
  * The external PokeAPI is faked with MockRestServiceServer (bound to the RestClient builder),
  * so no real network calls happen. The MongoDB repository is mocked with Mockito,
  * so no real database is needed.
@@ -44,7 +44,7 @@ class PokeServiceTest {
 
     private static final String BASE_URL = "https://pokeapi.co/api/v2";
 
-    // Minimal slice of the real PokeAPI JSON for pikachu (only the fields we map).
+    // Minimal slice
     private static final String PIKACHU_JSON = """
             {
               "id": 25,

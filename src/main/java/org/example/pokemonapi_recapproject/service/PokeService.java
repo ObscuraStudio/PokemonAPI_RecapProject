@@ -111,7 +111,7 @@ public class PokeService {
                 .uri("/type/{type}", type.toLowerCase())
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError, (req, res) -> {
-                    throw new PokemonNotFoundException(type);   // reuse your existing exception
+                    throw new PokemonNotFoundException(type);   // reuse existing exception
                 })
                 .body(TypeApiResponse.class);
 
