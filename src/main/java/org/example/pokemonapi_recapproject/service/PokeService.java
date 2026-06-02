@@ -1,9 +1,6 @@
 package org.example.pokemonapi_recapproject.service;
 
-import org.example.pokemonapi_recapproject.dto.ExternalPokemonDto;
-import org.example.pokemonapi_recapproject.dto.FavoriteRequest;
-import org.example.pokemonapi_recapproject.dto.NicknameUpdateRequest;
-import org.example.pokemonapi_recapproject.dto.PokemonResponse;
+import org.example.pokemonapi_recapproject.dto.*;
 import org.example.pokemonapi_recapproject.exception.CollectionEntryNotFoundException;
 import org.example.pokemonapi_recapproject.exception.PokemonNotFoundException;
 import org.example.pokemonapi_recapproject.model.Favorite;
@@ -107,5 +104,26 @@ public class PokeService {
     public List<Favorite> searchFavorites(String name) {
         return favoriteRepository
                 .findByPokemonNameContainingIgnoreCaseOrNicknameContainingIgnoreCase(name, name);
+    }
+
+    public List<TypePokemonResponse> getPokemonByType(String type) {
+        TypeApiResponse response = pokeApiClient.get()
+                .uri("/type/{type}", type.toLowerCase())
+                .retrieve()
+                .onStatus(HttpStatusCode::is4xxClientError, (req, res) -> {
+                    throw new PokemonNotFoundException(type);   // reuse your existing exception
+                })
+                .body(TypeApiResponse.class);
+
+        return response.pokemon().stream()
+                .map(slot -> new TypePokemonResponse(
+                        extractId(slot.pokemon().url()),
+                        slot.pokemon().name()))
+                .toList();
+    }
+
+    private int extractId(String url) {
+        String[] parts = url.split("/");          // ".../pokemon/4/" -> [..., "pokemon", "4"]
+        return Integer.parseInt(parts[parts.length - 1]);
     }
 }

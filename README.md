@@ -52,8 +52,9 @@ Two distinct DTO families keep external and internal concerns apart:
 
 | Method | Path                    | Description                                    |
 |--------|-------------------------|------------------------------------------------|
-| `GET`  | `/api/pokemon/{name}`   | Fetch simplified Pokémon data from the PokéAPI |
-| `GET`  | `/api/pokemon/random`   | Fetch a random Pokémon (id 1–151)             |
+| `GET`  | `/api/pokemon/{name}`      | Fetch simplified Pokémon data from the PokéAPI |
+| `GET`  | `/api/pokemon/random`      | Fetch a random Pokémon                         |
+| `GET`  | `/api/pokemon/type/{type}` | List all Pokémon of a given type               |
 
 **Example** — `GET /api/pokemon/pikachu`
 
@@ -68,7 +69,19 @@ Two distinct DTO families keep external and internal concerns apart:
 }
 ```
 
-**Random** — `GET /api/pokemon/random` picks a random id between 1 and 1350 and returns the same shape as above. Because `/random` is a literal path it always takes priority over `/{name}`, so it is never mistaken for a Pokémon called "random".
+**Random** — `GET /api/pokemon/random` picks a random id and returns the same shape as above. Because `/random` is a literal path it always takes priority over `/{name}`, so it is never mistaken for a Pokémon called "random".
+
+**By type** — `GET /api/pokemon/type/fire`
+
+Fetches all Pokémon of a type from the PokéAPI's `/type/{type}` endpoint and returns a simplified list (a single API call — no per-Pokémon fan-out). The id is parsed from each entry's resource URL.
+
+```json
+[
+  { "pokemonId": 4, "pokemonName": "charmander" },
+  { "pokemonId": 5, "pokemonName": "charmeleon" },
+  { "pokemonId": 6, "pokemonName": "charizard" }
+]
+```
 
 ### Favorites collection
 
