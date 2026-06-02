@@ -51,7 +51,7 @@ public class PokeService {
     // create a new favorite from a request, also raw data
 
     public Favorite createFavorite(FavoriteRequest request) {
-        ExternalPokemonDto raw = pokeApiClient.get()           // step 1: check it exists + fetch
+        ExternalPokemonDto raw = pokeApiClient.get()
                 .uri("/pokemon/{name}", request.pokemonName().toLowerCase())
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError, (req, res) -> {
@@ -61,8 +61,8 @@ public class PokeService {
 
         // transform the raw data into a favorite with additional UUID and a nickname, the client gives with the request
         Favorite favorite = new Favorite(
-                UUID.randomUUID().toString(),                  // step 3: generate id
-                String.valueOf(raw.id()),                      // int → String (see note)
+                UUID.randomUUID().toString(),
+                String.valueOf(raw.id()),
                 request.nickname(),
                 raw.name(),
                 raw.sprites().other().officialArtwork().frontDefault(),

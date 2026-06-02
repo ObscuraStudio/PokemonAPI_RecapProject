@@ -2,6 +2,11 @@ Summary written by Claude!
 
 # Pokemon API Recap Project
 
+[![CI](https://github.com/ObscuraStudio/PokemonAPI_RecapProject/actions/workflows/maven.yml/badge.svg)](https://github.com/ObscuraStudio/PokemonAPI_RecapProject/actions/workflows/maven.yml)
+![Java](https://img.shields.io/badge/Java-25-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0-brightgreen)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-success)
+
 A Spring Boot REST API that fetches Pokémon data from the [PokéAPI](https://pokeapi.co/) and lets you manage a personal favorites collection stored in MongoDB.
 
 Built as a recap project covering the core building blocks of a modern Spring Boot backend: an outbound HTTP client, layered architecture with DTO separation, bean validation, centralized exception handling, and full CRUD persistence.
