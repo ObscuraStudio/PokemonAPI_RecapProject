@@ -1,6 +1,6 @@
 Summary written by Claude!
 
-# Pokédex Service
+# Pokemon API Recap Project
 
 A Spring Boot REST API that fetches Pokémon data from the [PokéAPI](https://pokeapi.co/) and lets you manage a personal favorites collection stored in MongoDB.
 
