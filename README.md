@@ -52,9 +52,10 @@ Two distinct DTO families keep external and internal concerns apart:
 
 | Method | Path                    | Description                                    |
 |--------|-------------------------|------------------------------------------------|
-| `GET`  | `/api/pokemon/{name}`      | Fetch simplified Pokémon data from the PokéAPI |
-| `GET`  | `/api/pokemon/random`      | Fetch a random Pokémon                         |
-| `GET`  | `/api/pokemon/type/{type}` | List all Pokémon of a given type               |
+| `GET`  | `/api/pokemon/{name}`                  | Fetch simplified Pokémon data from the PokéAPI |
+| `GET`  | `/api/pokemon/random`                  | Fetch a random Pokémon                         |
+| `GET`  | `/api/pokemon/type/{type}`             | List all Pokémon of a given type               |
+| `GET`  | `/api/pokemon/compare/{name1}/{name2}` | Compare two Pokémon by height and weight       |
 
 **Example** — `GET /api/pokemon/pikachu`
 
@@ -81,6 +82,19 @@ Fetches all Pokémon of a type from the PokéAPI's `/type/{type}` endpoint and r
   { "pokemonId": 5, "pokemonName": "charmeleon" },
   { "pokemonId": 6, "pokemonName": "charizard" }
 ]
+```
+
+**Compare** — `GET /api/pokemon/compare/charizard/blastoise`
+
+Fetches both Pokémon and merges the results, reporting which is heavier/taller and by how much. The difference is absolute, so the argument order doesn't change the magnitude.
+
+```json
+{
+  "heavierPokemon": "charizard",
+  "weightDifference": 50,
+  "tallerPokemon": "charizard",
+  "heightDifference": 1
+}
 ```
 
 ### Favorites collection

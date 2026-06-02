@@ -126,4 +126,17 @@ public class PokeService {
         String[] parts = url.split("/");          // ".../pokemon/4/" -> [..., "pokemon", "4"]
         return Integer.parseInt(parts[parts.length - 1]);
     }
+
+    public ComparisonResponse comparePokemon(String name1, String name2) {
+        PokemonResponse p1 = getPokemon(name1);   // call 1 (+ 404 handling, mapping)
+        PokemonResponse p2 = getPokemon(name2);   // call 2
+
+        String heavier = p1.weight() >= p2.weight() ? p1.pokemonName() : p2.pokemonName();
+        int weightDiff = Math.abs(p1.weight() - p2.weight());
+
+        String taller = p1.height() >= p2.height() ? p1.pokemonName() : p2.pokemonName();
+        int heightDiff = Math.abs(p1.height() - p2.height());
+
+        return new ComparisonResponse(heavier, weightDiff, taller, heightDiff);
+    }
 }
