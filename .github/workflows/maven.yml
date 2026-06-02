@@ -11,6 +11,9 @@ name: Java CI with Maven
 on:
   push:
 
+permissions:
+  contents: write   # required by maven-dependency-submission-action to upload the dependency graph
+
 jobs:
   build:
 
