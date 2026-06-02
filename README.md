@@ -53,7 +53,7 @@ Two distinct DTO families keep external and internal concerns apart:
 | Method | Path                    | Description                                    |
 |--------|-------------------------|------------------------------------------------|
 | `GET`  | `/api/pokemon/{name}`   | Fetch simplified Pokémon data from the PokéAPI |
-| `GET`  | `/api/pokemon/random`   | Fetch a random Pokémon (id 1–1350)             |
+| `GET`  | `/api/pokemon/random`   | Fetch a random Pokémon (id 1–151)             |
 
 **Example** — `GET /api/pokemon/pikachu`
 
