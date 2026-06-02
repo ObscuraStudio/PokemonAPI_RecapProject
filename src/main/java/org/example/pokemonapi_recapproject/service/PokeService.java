@@ -3,11 +3,15 @@ package org.example.pokemonapi_recapproject.service;
 import org.example.pokemonapi_recapproject.dto.ExternalPokemonDto;
 import org.example.pokemonapi_recapproject.dto.FavoriteRequest;
 import org.example.pokemonapi_recapproject.dto.PokemonResponse;
+import org.example.pokemonapi_recapproject.exception.CollectionEntryNotFoundException;
+import org.example.pokemonapi_recapproject.exception.PokemonNotFoundException;
 import org.example.pokemonapi_recapproject.model.Favorite;
 import org.example.pokemonapi_recapproject.repository.FavoriteRepository;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -28,6 +32,9 @@ public class PokeService {
         ExternalPokemonDto raw = pokeApiClient.get()
                 .uri("/pokemon/{name}", name.toLowerCase())
                 .retrieve()
+                .onStatus(HttpStatusCode::is4xxClientError, (req, res) -> {
+                    throw new PokemonNotFoundException(name);
+                })
                 .body(ExternalPokemonDto.class);
 
         // transforms the raw data into a response (DTO)
@@ -46,6 +53,9 @@ public class PokeService {
         ExternalPokemonDto raw = pokeApiClient.get()           // step 1: check it exists + fetch
                 .uri("/pokemon/{name}", request.pokemonName().toLowerCase())
                 .retrieve()
+                .onStatus(HttpStatusCode::is4xxClientError, (req, res) -> {
+                    throw new PokemonNotFoundException(request.pokemonName());
+                })
                 .body(ExternalPokemonDto.class);
 
         // transform the raw data into a favorite with additional UUID and a nickname, the client gives with the request
@@ -61,5 +71,21 @@ public class PokeService {
         );
 
         return favoriteRepository.save(favorite);
+    }
+
+    public Favorite getFavoriteById(String id) {
+        return favoriteRepository.findById(id)
+                .orElseThrow(() -> new CollectionEntryNotFoundException(id));
+    }
+
+    public List<Favorite> getAllFavorites() {
+        return favoriteRepository.findAll();
+    }
+
+    public void deleteFavoriteById(String id) {
+        if (!favoriteRepository.existsById(id)) {
+            throw new CollectionEntryNotFoundException(id);
+        }
+        favoriteRepository.deleteById(id);
     }
 }

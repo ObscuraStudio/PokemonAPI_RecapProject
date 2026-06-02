@@ -4,10 +4,9 @@ import jakarta.validation.Valid;
 import org.example.pokemonapi_recapproject.dto.FavoriteRequest;
 import org.example.pokemonapi_recapproject.model.Favorite;
 import org.example.pokemonapi_recapproject.service.PokeService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/collection")
@@ -22,5 +21,20 @@ public class CollectionController {
     @PostMapping
     public Favorite addFavorite(@RequestBody @Valid FavoriteRequest request) {
         return pokeService.createFavorite(request);
+    }
+
+    @GetMapping
+    public List<Favorite> getAllFavorites() {
+        return pokeService.getAllFavorites();
+    }
+
+    @GetMapping("/{id}")
+    public Favorite getFavorite(@PathVariable String id) {
+        return pokeService.getFavoriteById(id);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteFavorite(@PathVariable String id) {
+        pokeService.deleteFavoriteById(id);
     }
 }
